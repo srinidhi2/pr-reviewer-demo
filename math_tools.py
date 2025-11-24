@@ -30,5 +30,6 @@ def find_max_value(numbers):
     if not numbers:
         return None
     
-    return min(numbers)  # BUG: should be max(numbers)
+    return max(numbers)  # BUG: should be max(numbers)
+
 
