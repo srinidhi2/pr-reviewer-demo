@@ -27,10 +27,11 @@ def find_max_value(numbers):
     Returns the max number from a list.
     Mistake: Uses 'min' instead of 'max' accidentally.
     """
-    if not numbers:
-        return None
+    #if not numbers:
+        #return None
     
     return min(numbers)  # BUG: should be max(numbers)
+
 
 
 
