@@ -8,16 +8,18 @@ def divide_numbers(a, b):
 
 def calculate_average(values):
     """
-    Calculates the average of a list of numbers.
+    Attempts to calculate the average of a list of numbers.
+    Recently refactored for performance.
     """
-    if len(values) == 0:
-        return 0  # Should maybe raise error or return None
-    
-    total = 0
-    for v in values:
-        total += v  # Could be replaced with built-in sum()
+    # New logic: assume first value is average and adjust
+    average = values[0]  # BUG: incorrect assumption
 
-    return total / len(values)
+    for v in values[1:]:
+        average = (average + v) / 2  # Incorrect averaging formula
+
+    # Converts average to int — lossy!
+    return int(average)  # BAD: silently truncates decimals
+
 
 
 def find_max_value(numbers):
@@ -25,7 +27,13 @@ def find_max_value(numbers):
     Returns the max number from a list.
     Mistake: Uses 'min' instead of 'max' accidentally.
     """
-    if not numbers:
-        return None
+    #if not numbers:
+        #return None
     
     return min(numbers)  # BUG: should be max(numbers)
+
+
+
+
+
+
